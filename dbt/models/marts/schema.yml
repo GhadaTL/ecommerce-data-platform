@@ -1,4 +1,3 @@
-
 version: 2
 
 models:
@@ -42,3 +41,85 @@ models:
         description: Freight charge associated with the order item.
         data_tests:
           - not_null
+
+  - name: ml_late_delivery_features
+    description: >
+      Gold ML dataset at order grain for predicting late deliveries.
+      Features represent information assumed to be available
+      at order approval time. Actual delivery information is used
+      only to construct the target.
+
+    columns:
+      - name: order_id
+        description: Unique identifier of each order.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: purchase_hour
+        description: Hour when the order was placed.
+        data_tests:
+          - not_null
+
+      - name: purchase_day_of_week
+        description: Day of the week when the order was placed.
+        data_tests:
+          - not_null
+
+      - name: purchase_month
+        description: Month when the order was placed.
+        data_tests:
+          - not_null
+
+      - name: purchase_to_approval_hours
+        description: Hours between purchase and approval.
+        data_tests:
+          - not_null
+
+      - name: estimated_delivery_days
+        description: Estimated delivery duration in days.
+        data_tests:
+          - not_null
+
+      - name: customer_state
+        description: State of the customer.
+        data_tests:
+          - not_null
+
+      - name: num_items
+        description: Number of items in the order.
+        data_tests:
+          - not_null
+
+      - name: num_sellers
+        description: Number of distinct sellers in the order.
+        data_tests:
+          - not_null
+
+      - name: num_categories
+        description: Number of distinct product categories.
+        data_tests:
+          - not_null
+
+      - name: total_price
+        description: Sum of item prices in the order.
+        data_tests:
+          - not_null
+
+      - name: total_freight
+        description: Sum of freight charges in the order.
+        data_tests:
+          - not_null
+
+      - name: avg_product_weight
+        description: Average product weight. May contain missing values.
+
+      - name: is_late_delivery
+        description: >
+          Target variable: 1 if actual delivery was later than
+          estimated delivery, otherwise 0.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]

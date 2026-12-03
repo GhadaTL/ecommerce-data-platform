@@ -15,7 +15,7 @@ data/raw/
 data/processed/
 data/bronze/
 data/silver/
-
+data/reports/
 # ML artifacts and experiments
 ml/artifacts/
 mlruns/

@@ -15,7 +15,7 @@ data/raw/
 data/processed/
 data/bronze/
 data/silver/
-data/reports/
+
 # ML artifacts and experiments
 ml/artifacts/
 mlruns/
@@ -27,7 +27,6 @@ mlruns/
 Thumbs.db
 # Local data warehouse
 data/warehouse/
-
 # dbt generated files
 dbt/target/
 dbt/logs/
